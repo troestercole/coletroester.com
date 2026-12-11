@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import Header from '../components/Header.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -20,12 +21,8 @@ const { title } = Astro.props;
 		<Font cssVariable="--font-inter" preload />
 		<title>{title}</title>
 	</head>
-	<body class="flex min-h-screen flex-col font-sans antialiased">
-		<header>
-			<nav aria-label="Main">
-				<slot name="nav" />
-			</nav>
-		</header>
+	<body class="mx-auto flex min-h-screen max-w-5xl flex-col font-sans antialiased">
+		<Header />
 		<main class="flex flex-1 flex-col">
 			<slot />
 		</main>
